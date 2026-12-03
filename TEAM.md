@@ -17,13 +17,13 @@ Họ tên đầy đủ và MSSV của mọi thành viên. Nhóm một người c
 
 | STT | Họ và tên | MSSV | Vai |
 | --: | --------- | ---- | --- |
-|   1 | `[Điền họ tên — Git: Khoai Tay]` | `[Điền MSSV]` | **Environment + Verifier + Red-team + Eval (Ollama thực tế, Spot-check, README)** |
+|   1 | Phạm Trường Chính | 2A202603426 | **Environment + Verifier + Red-team + Eval (Ollama thực tế, Spot-check, README)** |
 |   2 | `[Điền họ tên — Git: Kien]` | `[Điền MSSV]` | **Pipeline sinh/chấm/lọc Dataset + Ollama Client + Docker Runner** |
 |   3 | | | |
 
 ## Cá nhân
 
-### `## [HoTenKhongDau-MSSV-1] (Git: Khoai Tay)`
+## PhamTruongChinh-2A202603426
 
 #### Phần việc phụ trách
 
