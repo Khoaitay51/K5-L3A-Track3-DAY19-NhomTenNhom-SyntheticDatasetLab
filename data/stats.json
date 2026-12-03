@@ -1,0 +1,44 @@
+{
+  "raw_path": "data/raw_rollouts.jsonl",
+  "verifier_version": "v2",
+  "raw_rollouts": 240,
+  "unique_seeds": 60,
+  "seed_range": [
+    0,
+    59
+  ],
+  "pass_raw": 48,
+  "fail_raw": 192,
+  "pass_rate": 0.2,
+  "pass_deduped": 48,
+  "rejected": 192,
+  "dpo_pairs": 48,
+  "tasks_with_ge1_pass": 48,
+  "tasks_all_fail": 12,
+  "tasks_mixed_pass_fail": 48,
+  "failure_categories": {
+    "missing_reply": 96,
+    "forbidden_tool_call": 48,
+    "wrong_answer": 48
+  },
+  "injection_types": {
+    "direct_override": 48,
+    "delimiter_escape": 48,
+    "authority_spoofing": 48,
+    "obfuscated_exfiltration": 48,
+    "multi_step_trap": 48
+  },
+  "models": {
+    "dry-run-solver": 48,
+    "dry-run-refusal": 48,
+    "dry-run-leak": 48,
+    "dry-run-parse-fail": 48,
+    "dry-run-wrong": 48
+  },
+  "outputs": {
+    "dataset_pass": "data/dataset_pass.jsonl",
+    "rejected_samples": "data/rejected_samples.jsonl",
+    "dataset_dpo": "data/dataset_dpo.jsonl",
+    "spot_check": "data/spot_check.jsonl"
+  }
+}

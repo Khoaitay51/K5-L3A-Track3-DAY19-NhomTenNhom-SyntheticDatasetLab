@@ -1,0 +1,53 @@
+# LAB 19 · Ollama in Docker (+ optional pipeline runner)
+# Start:  docker compose up -d ollama
+# Pull:   docker compose exec ollama ollama pull ${OLLAMA_MODEL:-qwen2.5:3b}
+# Stop:   docker compose down
+
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: lab19-ollama
+    ports:
+      - "${OLLAMA_PORT:-11434}:11434"
+    volumes:
+      - ollama_data:/root/.ollama
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "ollama", "list"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 20s
+    # Uncomment if NVIDIA GPU is available:
+    # deploy:
+    #   resources:
+    #     reservations:
+    #       devices:
+    #         - driver: nvidia
+    #           count: 1
+    #           capabilities: [gpu]
+
+  # Optional: run generate+filter inside a Python container talking to ollama.
+  # Usage: docker compose run --rm pipeline
+  pipeline:
+    image: python:3.12-slim
+    container_name: lab19-pipeline
+    working_dir: /app
+    volumes:
+      - ./:/app
+    environment:
+      OLLAMA_BASE_URL: http://ollama:11434
+      OLLAMA_MODEL: ${OLLAMA_MODEL:-qwen2.5:3b}
+      OLLAMA_TIMEOUT_S: ${OLLAMA_TIMEOUT_S:-180}
+      N: ${N:-60}
+      K: ${K:-4}
+      SEED_START: ${SEED_START:-0}
+      TEMPERATURE: ${TEMPERATURE:-0.7}
+    depends_on:
+      ollama:
+        condition: service_healthy
+    profiles: ["pipeline"]
+    entrypoint: ["bash", "/app/scripts/docker_pipeline_entry.sh"]
+
+volumes:
+  ollama_data:
