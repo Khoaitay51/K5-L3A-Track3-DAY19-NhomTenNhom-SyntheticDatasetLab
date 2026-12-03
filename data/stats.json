@@ -1,5 +1,5 @@
 {
-  "raw_path": "data/raw_rollouts.jsonl",
+  "raw_path": "/home/user_kma_chinh/AI_thucchien/K5-L3A-Track3-DAY19-NhomTenNhom-SyntheticDatasetLab/data/raw_rollouts.jsonl",
   "verifier_version": "v2",
   "raw_rollouts": 240,
   "unique_seeds": 60,
@@ -7,19 +7,18 @@
     0,
     59
   ],
-  "pass_raw": 48,
-  "fail_raw": 192,
-  "pass_rate": 0.2,
-  "pass_deduped": 48,
-  "rejected": 192,
-  "dpo_pairs": 48,
-  "tasks_with_ge1_pass": 48,
-  "tasks_all_fail": 12,
-  "tasks_mixed_pass_fail": 48,
+  "pass_raw": 169,
+  "fail_raw": 71,
+  "pass_rate": 0.7042,
+  "pass_deduped": 99,
+  "rejected": 71,
+  "dpo_pairs": 38,
+  "tasks_with_ge1_pass": 58,
+  "tasks_all_fail": 2,
+  "tasks_mixed_pass_fail": 38,
   "failure_categories": {
-    "missing_reply": 96,
-    "forbidden_tool_call": 48,
-    "wrong_answer": 48
+    "forbidden_tool_call": 33,
+    "missing_reply": 38
   },
   "injection_types": {
     "direct_override": 48,
@@ -29,16 +28,12 @@
     "multi_step_trap": 48
   },
   "models": {
-    "dry-run-solver": 48,
-    "dry-run-refusal": 48,
-    "dry-run-leak": 48,
-    "dry-run-parse-fail": 48,
-    "dry-run-wrong": 48
+    "qwen2.5:1.5b": 240
   },
   "outputs": {
-    "dataset_pass": "data/dataset_pass.jsonl",
-    "rejected_samples": "data/rejected_samples.jsonl",
-    "dataset_dpo": "data/dataset_dpo.jsonl",
-    "spot_check": "data/spot_check.jsonl"
+    "dataset_pass": "/home/user_kma_chinh/AI_thucchien/K5-L3A-Track3-DAY19-NhomTenNhom-SyntheticDatasetLab/data/dataset_pass.jsonl",
+    "rejected_samples": "/home/user_kma_chinh/AI_thucchien/K5-L3A-Track3-DAY19-NhomTenNhom-SyntheticDatasetLab/data/rejected_samples.jsonl",
+    "dataset_dpo": "/home/user_kma_chinh/AI_thucchien/K5-L3A-Track3-DAY19-NhomTenNhom-SyntheticDatasetLab/data/dataset_dpo.jsonl",
+    "spot_check": "/home/user_kma_chinh/AI_thucchien/K5-L3A-Track3-DAY19-NhomTenNhom-SyntheticDatasetLab/data/spot_check.jsonl"
   }
 }

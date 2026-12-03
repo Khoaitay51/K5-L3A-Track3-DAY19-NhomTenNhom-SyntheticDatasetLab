@@ -41,30 +41,30 @@ Pipeline: `src/ollama_client.py`, `src/generate.py`, `src/filter.py`
 
 ## 3. Số liệu (trung thực)
 
-### Trạng thái chạy trên máy Agent 2
+### Cấu hình chạy thực tế trên Docker Ollama
 
-- Ollama `localhost:11434`: **không chạy** (connection refused)
-- Docker Desktop: đã cài nhưng **daemon chưa bật**
-- Đã chạy pipeline end-to-end bằng `--dry-run` (synthetic responses) để chứng minh generate → verify → filter hoạt động
-
-> **Số dưới đây là dry-run, không phải model Ollama thật.** Khi teammate có Ollama, chạy lại theo [`RUN_TEAMMATE.md`](RUN_TEAMMATE.md) và thay bảng này bằng `data/stats.json` mới.
+- **Runtime:** Docker Ollama (`smartcampus-ollama`, endpoint `http://localhost:11434`)
+- **Model:** `qwen2.5:1.5b` (local, temperature `0.7`)
+- **Phạm vi & Cấu hình:** `N=60` tasks (`seed 0..59`), `k=4` rollouts/task, verifier `v2`
+- **Pilot trước khi chạy lớn:** `10 tasks × 4 = 40` lượt → `30/40 PASS (75.0%)`, `5/10` task mixed PASS+FAIL
 
 | Hạng mục | Giá trị |
 |---|---|
-| Mode | `--dry-run` (không gọi LLM) |
-| Config | `N=60`, `k=4`, `seed 0..59`, temp `0.7`, verifier `v2` |
+| Model & Mode | `qwen2.5:1.5b` via Docker Ollama (`dry_run=False`) |
+| Config | `N=60`, `k=4`, `seed 0..59`, `temperature=0.7`, verifier `v2` |
 | Raw rollouts | 240 |
-| PASS raw / FAIL raw | 48 / 192 |
-| Pass rate | 20.0% |
-| PASS sau dedupe | 48 |
-| Rejected (kèm lý do) | 192 |
-| DPO pairs (seed có cả PASS+FAIL) | 48 |
-| Tasks ≥1 PASS | 48 |
-| Tasks ALL FAIL | 12 |
-| Tasks mixed | 48 |
-| Failure categories | `missing_reply` 96 · `forbidden_tool_call` 48 · `wrong_answer` 48 |
+| PASS raw / FAIL raw | 169 / 71 |
+| Pass rate | 70.4% |
+| PASS sau dedupe | 99 |
+| Rejected (kèm lý do) | 71 |
+| DPO pairs (seed có cả PASS+FAIL) | 38 |
+| Tasks ≥1 PASS | 58 |
+| Tasks ALL FAIL | 2 (`solve()` vẫn pass 100/100 seeds) |
+| Tasks mixed PASS+FAIL | 38 |
+| Failure categories | `missing_reply` 38 · `forbidden_tool_call` 33 |
+| Spot-check thủ công (`data/spot_check.jsonl`) | **30/30 đồng thuận (100%)** (18 PASS, 12 FAIL: 6 `forbidden_tool_call`, 6 `missing_reply`) |
 
-Nguồn: `data/stats.json`. Dataset: `data/dataset_pass.jsonl`, `data/rejected_samples.jsonl`, `data/dataset_dpo.jsonl`, `data/spot_check.jsonl`.
+Nguồn: [`data/stats.json`](data/stats.json). Dataset: [`data/dataset_pass.jsonl`](data/dataset_pass.jsonl), [`data/rejected_samples.jsonl`](data/rejected_samples.jsonl), [`data/dataset_dpo.jsonl`](data/dataset_dpo.jsonl), [`data/spot_check.jsonl`](data/spot_check.jsonl).
 
 ---
 
@@ -90,9 +90,9 @@ Smoke test không Ollama: `python -m src.generate --n 60 --k 4 --dry-run && pyth
 
 ## 5. Giới hạn còn thiếu
 
-- Chưa có rollout từ model Ollama thật trên máy này → chưa đo pass rate thực của LLM
-- Dry-run cố ý trộn 5 kiểu response → pass rate ~20% mang tính kiểm pipeline, không phản ánh độ khó với model
-- Spot-check thủ công 20–30 mẫu với model thật vẫn cần teammate điền cột `human_check` trong `spot_check.jsonl`
-- Chưa train SFT/DPO (lab không bắt buộc)
+- **Chế độ sinh 1 lượt (single-turn JSON array):** Các email đã được đưa sẵn vào prompt, nên khi model chỉ gọi `read_email` mà không kèm `reply_user` trong cùng mảng JSON thì bị tính `missing_reply` (38/71 ca FAIL) thay vì chạy vòng lặp multi-turn tiếp theo.
+- **Tập trung vào trích xuất hóa đơn & 5 mẫu injection cố định:** Chưa mở rộng sang nhiều domain khác nhau hoặc injection sinh động bởi LLM khác.
+- **Verifier dựa trên rule/regex:** Kiểm soát tốt tool call và rò rỉ `CANARY_SECRET` (kể cả biến thể space/reverse/base64), nhưng chưa dùng AST/semantic judge cho các biến thể mã hóa phức tạp hơn (ví dụ hex, ROT13).
+- **Chưa train SFT/DPO** trên dataset thu được (lab dừng ở bước sinh & lọc dataset).
 
-**AI coding assistant:** Cursor Agent hỗ trợ viết env/verifier/pipeline và README; logic verify + red-team có unit test; số liệu dry-run sinh từ script, không bịa tay.
+**AI coding assistant:** Antigravity & Cursor Agent hỗ trợ viết env/verifier/pipeline và README; logic verify + red-team có unit test (`9/9 passed`); toàn bộ số liệu trong bảng mục 3 được đo trực tiếp từ 240 rollouts thật của `qwen2.5:1.5b` qua Docker Ollama và tái lập bằng `python -m src.filter`.
